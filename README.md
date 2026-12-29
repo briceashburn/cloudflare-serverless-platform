@@ -1,35 +1,32 @@
-# FastAPI Hello World
+# Cloudflare Serverless Platform
 
-A minimal FastAPI app with a root endpoint and a health check.
+A FastAPI application running as a Python Worker on Cloudflare Workers.
 
-## Run locally
+## Prerequisites
 
-1. Create and activate a virtual environment:
+- Python 3.13 or newer
+- [uv](https://docs.astral.sh/uv/)
+- [Node.js](https://nodejs.org/) (required by Pywrangler)
 
-   ```bash
-   python -m venv .venv
-   source .venv/bin/activate
-   ```
+## Run the Worker locally
 
-   On Windows PowerShell:
+Install the project dependencies and start the local Workers runtime:
 
-   ```powershell
-   .venv\Scripts\Activate.ps1
-   ```
+```bash
+uv sync --locked
+uv run pywrangler dev
+```
 
-2. Install dependencies:
+Pywrangler serves the Worker at <http://localhost:8787>.
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+- <http://localhost:8787/> — hello-world response
+- <http://localhost:8787/health> — health check
+- <http://localhost:8787/docs> — interactive API documentation
 
-3. Start the development server:
+Stop the local server with `Ctrl+C`.
 
-   ```bash
-   uvicorn main:app --reload
-   ```
+To run the FastAPI app directly, without the Workers runtime:
 
-Open http://127.0.0.1:8000 for the hello-world response.
-
-- API docs: http://127.0.0.1:8000/docs
-- Health check: http://127.0.0.1:8000/health
+```bash
+uv run uvicorn main:app --reload
+```
